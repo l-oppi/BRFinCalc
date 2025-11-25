@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from core.calculator_base import Calculator
-from types import InvestmentResult, TimelineEntrty
+from core.types import InvestmentResult, TimelineEntrty
 
 
 @dataclass

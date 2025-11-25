@@ -1,7 +1,7 @@
 [project]
 name = "fincalc"
-version = "0.1.0 - Skeleton"
-description = "Add your description here"
+version = "0.1.0"
+description = "Brasil Finance Calculator"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
