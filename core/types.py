@@ -1,3 +1,7 @@
+"""
+Common datatypes shared across multiple modules.
+"""
+
 from dataclasses import dataclass
 from typing import List
 
