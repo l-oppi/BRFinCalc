@@ -1,6 +1,6 @@
 from dataclasses import dataclass
-from ...core.calculator_base import Calculator
-from ...core.types import InvestmentResult, TimelineEntrty
+from core.calculator_base import Calculator
+from core.types import InvestmentResult, TimelineEntrty
 from typing import List
 
 
@@ -36,7 +36,7 @@ class CDICalculator(Calculator):
             timeline.append(
                 TimelineEntrty(
                     period_index=period,
-                    stating_balance=round(starting, 2),
+                    starting_balance=round(starting, 2),
                     contribution=round(monthly_contribution, 2),
                     interest=round(interest, 2),
                     ending_balance=round(ending, 2),
