@@ -14,7 +14,7 @@ class TimelineEntrty:
     """
 
     period_index: int
-    stating_balance: float
+    starting_balance: float
     contribution: float
     interest: float
     ending_balance: float
