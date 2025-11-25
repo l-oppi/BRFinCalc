@@ -1,10 +1,16 @@
 from dataclasses import dataclass
-from core.calculator_base import Calculator
-from core.types import InvestmentResult, TimelineEntrty
+from ...core.calculator_base import Calculator
+from ...core.types import InvestmentResult, TimelineEntrty
+from typing import List
 
 
 @dataclass
 class CDICalculator(Calculator):
+    """
+    Simulates an investmands that yields a fixed percentage of the annual CDI rate.
+    CDI rate shoulde be provided as a decimal (e.g., 0.13 for 13% annual CDI).
+    """
+
     def calculate(
         self,
         initial_amount: float,
@@ -13,31 +19,37 @@ class CDICalculator(Calculator):
         cdi_annual_rate: float,
         cdi_percentage: float,
     ) -> InvestmentResult:
-        investment_annual_rate = cdi_annual_rate * cdi_percentage
-        monthly_rate = (1 + investment_annual_rate) ** (1 / 12) - 1
-        balance = initial_amount
-        timeline: list[TimelineEntrty] = []
+        effective_annual_rate = cdi_annual_rate * cdi_percentage
+        monthly_rate = (1 + effective_annual_rate) ** (1 / 12) - 1
 
-        for month in range(1, months + 1):
-            current_balance = balance
-            interest = current_balance * monthly_rate
-            balance = current_balance + interest + monthly_contribution
+        timeline: List[TimelineEntrty] = []
+        balance = initial_amount
+
+        total_invested = initial_amount
+        total_interest = 0.0
+
+        for period in range(1, months + 1):
+            starting = balance
+            interest = starting * monthly_rate
+            ending = starting + interest + monthly_contribution
 
             timeline.append(
                 TimelineEntrty(
-                    period_index=month,
-                    stating_balance=current_balance,
-                    contribution=monthly_contribution,
-                    interest=interest,
-                    ending_balance=balance,
+                    period_index=period,
+                    stating_balance=round(starting, 2),
+                    contribution=round(monthly_contribution, 2),
+                    interest=round(interest, 2),
+                    ending_balance=round(ending, 2),
                 )
             )
-        total_invested = initial_amount + monthly_contribution * months
-        total_interest = balance - total_invested
+
+            balance = ending
+            total_invested += monthly_contribution
+            total_interest += interest
 
         return InvestmentResult(
-            total_invested=total_invested,
-            total_interest=total_interest,
-            final_balance=balance,
             timeline=timeline,
+            total_invested=round(total_invested, 2),
+            total_interest=round(total_interest, 2),
+            final_balance=round(balance, 2),
         )
