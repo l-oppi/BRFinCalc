@@ -1,4 +1,6 @@
 from abc import ABC, abstractmethod
+from typing import Any
+from .types import InvestmentResult
 
 
 class Calculator(ABC):
@@ -8,5 +10,8 @@ class Calculator(ABC):
     """
 
     @abstractmethod
-    def calculate(self, **kwargs):
+    def calculate(self, **kwargs: Any) -> InvestmentResult:
+        """
+        Run the financial simulation with flexible parameters.
+        """
         pass
